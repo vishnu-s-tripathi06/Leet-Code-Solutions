@@ -20,7 +20,26 @@ public class LL {
             this.next=next;
         }
     }
-        //##################################
+    //######## 
+        public void insertRec(int val,int index){
+            head=insertRec(val, index,head);
+            System.out.println("Node is added at "+index);
+        }
+        private Node insertRec(int val,int index , Node node){
+            if(index==0){
+                Node temp= new Node(val,node);
+                size++;
+                return temp;
+            }
+            //current Node.next is whatever you return
+            node.next=insertRec(val, index-1, node.next);
+            return node;
+        }
+
+
+
+
+    //##################################
         public void insertLast(int val){
             Node node = new Node(val);
             
@@ -116,6 +135,42 @@ public class LL {
               }
         return null;    
     }
+    //recursively reverse the LL
+    public void revRec(Node node){
+        //move one by one till tail
+        if(node == tail){
+            head = tail;
+            return;
+        }
+        revRec(node.next);
+
+        tail.next = node;
+        tail = node;
+        tail.next = null;
+    }
+    //inplace reverse of LL 
+    public void revInPlace(Node head){
+        if(size > 2){
+            return;
+        }
+        Node prev = null;
+        Node pres = head;
+        Node next = pres.next;
+        while(pres != null){
+            pres.next = prev;
+            prev = pres;
+            pres = next;
+            if(next != null){
+                next = next.next;
+            }
+        }
+        head = prev;
+    }
+        
+
+
+
+
             
 
 //we never move the actual head because it will change the structure of LL
