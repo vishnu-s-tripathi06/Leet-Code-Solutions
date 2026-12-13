@@ -7,7 +7,9 @@ public class Reversing_part_of_LL_92 {
         ListNode(int val, ListNode next) { this.val = val; this.next=next; }
     }
     public ListNode reverseBetween(ListNode head, int left, int right) {
+        
         if(left == right) return head;
+
         //skip the 1st left-1 nodes
         ListNode present = head;
         ListNode previous = null;
